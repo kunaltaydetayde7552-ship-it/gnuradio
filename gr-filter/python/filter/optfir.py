@@ -213,6 +213,11 @@ def high_pass(gain, Fs, freq1, freq2, passband_ripple_db, stopband_atten_db,
         stopband_atten_db: Stop band attenuation in dB (should be large, >= 60)
         nextra_taps: Extra taps to use in the filter (default=2)
     """
+    if freq1 <= 0:
+        raise ValueError("high pass filter must have a positive stop band width")
+    if freq1 >= freq2:
+        raise ValueError("high pass filter must have stop band below pass band")
+
     passband_dev = passband_ripple_to_dev(passband_ripple_db)
     stopband_dev = stopband_atten_to_dev(stopband_atten_db)
     desired_ampls = (0, 1)
